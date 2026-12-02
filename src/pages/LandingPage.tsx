@@ -7,6 +7,7 @@ import { QueryBoundary } from "../components/common/QueryBoundary";
 import StandardHeader from "../components/common/StandardHeader";
 import VariantSelectionModal from "../components/customer/VariantSelectionModal";
 import CustomerFooter from "../components/common/CustomerFooter";
+import { handleProductImageError } from "../utils/imageFallback";
 
 // Curated Category Icons & Visuals matching the design
 const CATEGORY_ITEMS = [
@@ -415,7 +416,9 @@ export default function LandingPage() {
                           <img
                             src={dish.image || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"}
                             alt={dish.name}
+                            loading="lazy"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onError={handleProductImageError}
                           />
 
                           {inCartCount > 0 && (

@@ -96,7 +96,7 @@ const AppHeader: React.FC = () => {
 
           <Link to="/" className="lg:hidden flex items-center gap-2">
             <img
-              src="./images/logo/logo-icon.png"
+              src="/images/logo/logo-icon.png"
               alt="Logo"
               className="w-8 h-8 rounded-lg"
             />

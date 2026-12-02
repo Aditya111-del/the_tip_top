@@ -6,6 +6,7 @@ import {
   TableRow,
 } from "../ui/table";
 import Skeleton from "../ui/Skeleton";
+import { handleProductImageError } from "../../utils/imageFallback";
 
 interface RecentOrder {
   orderNumber: string;
@@ -115,6 +116,7 @@ export default function RecentOrders({ orders = [], loading }: RecentOrdersProps
                         {order.productImage ? (
                           <img
                             src={order.productImage}
+                            onError={handleProductImageError}
                             className="h-[50px] w-[50px] object-cover"
                             alt={order.productName}
                           />

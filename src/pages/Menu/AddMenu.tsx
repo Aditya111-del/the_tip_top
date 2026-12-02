@@ -4,6 +4,7 @@ import PageMeta from "../../components/common/PageMeta";
 import PageBreadcrumb from "../../components/common/PageBreadCrumb";
 import { createMenuItem, getCategories } from "../../services/menu-management.service";
 import { logger } from "../../utils/logger";
+import { handleProductImageError } from "../../utils/imageFallback";
 
 interface PriceVariant {
   quantity: string;
@@ -403,6 +404,7 @@ export default function AddMenu() {
                     <img
                       src={imagePreview}
                       alt="Preview"
+                      onError={handleProductImageError}
                       className="h-full w-full object-cover"
                     />
                   ) : (

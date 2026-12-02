@@ -6,6 +6,7 @@ import { QueryBoundary } from "../components/common/QueryBoundary";
 import { Link } from "react-router";
 import OfferBanner from "../components/customer/OfferBanner";
 import { formatOrderNumberForDisplay } from "../utils/orderNumber";
+import { getSafeProductImageSrc, handleProductImageError } from "../utils/imageFallback";
 
 const SERVICE_AREAS = [
   { id: 'law_gate', name: 'Law Gate' },
@@ -204,7 +205,7 @@ export default function GuestOrder() {
                             <div key={item._id} onClick={() => setSelectedItem(item)} className="group rounded-xl border border-gray-200 bg-white p-3 transition-all hover:border-brand-500 hover:shadow-md dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer">
 
                               <div className="relative mb-2 aspect-square overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
-                                <img src={item.image} alt={item.name} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <img src={getSafeProductImageSrc(item.image)} alt={item.name} loading="lazy" onError={handleProductImageError} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
                               </div>
                               <h3 className="mb-1 text-sm font-semibold text-gray-800 dark:text-white/90 line-clamp-2">{item.name}</h3>
                               <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{item.categories?.[0] || 'Menu'}</p>
@@ -362,7 +363,7 @@ export default function GuestOrder() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedItem(null)}>
           <div className="relative w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900" onClick={e => e.stopPropagation()}>
             <button onClick={() => setSelectedItem(null)} className="absolute right-3 top-3 text-gray-400 hover:text-gray-600">✕</button>
-            <img src={selectedItem.image} alt={selectedItem.name} className="mb-4 h-40 w-full rounded-lg object-cover" />
+            <img src={getSafeProductImageSrc(selectedItem.image)} alt={selectedItem.name} onError={handleProductImageError} className="mb-4 h-40 w-full rounded-lg object-cover" />
             <h3 className="text-xl font-bold mb-2">{selectedItem.name}</h3>
             <div className="space-y-2">
               {selectedItem.priceVariants?.map((v: any) => (

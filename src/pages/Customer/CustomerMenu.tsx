@@ -5,6 +5,7 @@ import { useShopStatus } from '../../context/ShopStatusContext';
 import { QueryBoundary } from '../../components/common/QueryBoundary';
 import QuickCheckoutModal from '../../components/customer/QuickCheckoutModal';
 import VariantSelectionModal from '../../components/customer/VariantSelectionModal';
+import { getSafeProductImageSrc, handleProductImageError } from '../../utils/imageFallback';
 
 export default function CustomerMenu() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -226,12 +227,11 @@ export default function CustomerMenu() {
                           {/* Image Box */}
                           <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-100 mb-2 sm:mb-3.5">
                             <img
-                              src={item.image || '/images/product/placeholder.jpg'}
+                              src={getSafeProductImageSrc(item.image)}
                               alt={item.name}
+                              loading="lazy"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = '/images/product/placeholder.jpg';
-                              }}
+                              onError={handleProductImageError}
                             />
 
                             {/* In-cart indicator badge */}

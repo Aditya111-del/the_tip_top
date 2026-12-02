@@ -11,6 +11,7 @@ import {
   deleteMenuItem,
   type MenuItem,
 } from "../../services/menu-management.service";
+import { getSafeProductImageSrc, handleProductImageError } from "../../utils/imageFallback";
 
 interface EditFormData {
   name: string;
@@ -514,8 +515,10 @@ export default function MenuManagement() {
               {/* Image Section */}
               <div className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-gray-800">
                 <img
-                  src={item.image}
+                  src={getSafeProductImageSrc(item.image)}
                   alt={item.name}
+                  loading="lazy"
+                  onError={handleProductImageError}
                   className="h-full w-full object-cover"
                 />
                 {/* Availability Badge */}
@@ -723,8 +726,9 @@ export default function MenuManagement() {
               {/* Image */}
               <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
                 <img
-                  src={selectedItem.image}
+                  src={getSafeProductImageSrc(selectedItem.image)}
                   alt={selectedItem.name}
+                  onError={handleProductImageError}
                   className="h-full w-full object-cover"
                 />
                 {/* Availability Badge */}
@@ -1042,8 +1046,9 @@ export default function MenuManagement() {
                   {editFormData.image && (
                     <div className="mt-3 aspect-video w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
                       <img
-                        src={editFormData.image}
+                        src={getSafeProductImageSrc(editFormData.image)}
                         alt="Preview"
+                        onError={handleProductImageError}
                         className="h-full w-full object-cover"
                       />
                     </div>

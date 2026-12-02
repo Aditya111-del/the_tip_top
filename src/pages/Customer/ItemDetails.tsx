@@ -5,6 +5,7 @@ import { useShopStatus } from '../../context/ShopStatusContext';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import { QueryBoundary } from '../../components/common/QueryBoundary';
 import QuickCheckoutModal from '../../components/customer/QuickCheckoutModal';
+import { getSafeProductImageSrc, handleProductImageError } from '../../utils/imageFallback';
 
 export interface CartItem {
   menuItemId: string;
@@ -57,12 +58,10 @@ export default function ItemDetails() {
                   {/* Left: Product Image Card */}
                   <div className="relative aspect-4/3 sm:aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200 border border-neutral-200/80 shadow-xs">
                     <img
-                      src={item.image || '/images/product/placeholder.jpg'}
+                      src={getSafeProductImageSrc(item.image)}
                       alt={item.name}
                       className="w-full h-full object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/images/product/placeholder.jpg';
-                      }}
+                      onError={handleProductImageError}
                     />
 
                     {!item.isAvailable && (
@@ -245,12 +244,11 @@ export default function ItemDetails() {
                             >
                               <div className="aspect-square bg-neutral-100 overflow-hidden relative">
                                 <img
-                                  src={relatedItem.image || '/images/product/placeholder.jpg'}
+                                  src={getSafeProductImageSrc(relatedItem.image)}
                                   alt={relatedItem.name}
+                                  loading="lazy"
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                  onError={(e) => {
-                                    (e.target as HTMLImageElement).src = '/images/product/placeholder.jpg';
-                                  }}
+                                  onError={handleProductImageError}
                                 />
                               </div>
                               <div className="p-4">

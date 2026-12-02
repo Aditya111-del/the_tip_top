@@ -1,5 +1,6 @@
 import React from 'react';
 import { useShopStatus } from '../../context/ShopStatusContext';
+import { getSafeProductImageSrc, handleProductImageError } from '../../utils/imageFallback';
 
 export interface VariantSelectionModalProps {
   isOpen: boolean;
@@ -52,12 +53,10 @@ export const VariantSelectionModal: React.FC<VariantSelectionModalProps> = ({
         <div className="relative p-4 sm:p-5 border-b border-neutral-100 flex items-center gap-3 sm:gap-4 bg-neutral-50/60">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-neutral-200 shrink-0 border border-neutral-200/80">
             <img
-              src={item.image || '/images/product/placeholder.jpg'}
+              src={getSafeProductImageSrc(item.image)}
               alt={item.name}
               className="w-full h-full object-cover"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = '/images/product/placeholder.jpg';
-              }}
+              onError={handleProductImageError}
             />
           </div>
 

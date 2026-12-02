@@ -4,6 +4,7 @@ import { CartItem } from './ItemDetails';
 import { useShopStatus } from '../../context/ShopStatusContext';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import QuickCheckoutModal from '../../components/customer/QuickCheckoutModal';
+import { getSafeProductImageSrc, handleProductImageError } from '../../utils/imageFallback';
 
 export default function Cart() {
   const navigate = useNavigate();
@@ -106,12 +107,10 @@ export default function Cart() {
                 {/* Dish Thumbnail */}
                 <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-100 flex-shrink-0 relative">
                   <img
-                    src={item.image || '/images/product/placeholder.jpg'}
+                    src={getSafeProductImageSrc(item.image)}
                     alt={item.name}
                     className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/images/product/placeholder.jpg';
-                    }}
+                    onError={handleProductImageError}
                   />
                 </div>
 

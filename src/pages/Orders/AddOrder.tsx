@@ -9,6 +9,7 @@ import { useDebounceSearch } from "../../hooks/useDebounceSearch";
 import { useNetworkStatus } from "../../hooks/useNetworkStatus";
 import { useShopStatus } from "../../context/ShopStatusContext";
 import { logger } from "../../utils/logger";
+import { getSafeProductImageSrc, handleProductImageError } from "../../utils/imageFallback";
 
 // Define the TypeScript interface for menu items
 interface MenuItem {
@@ -592,12 +593,10 @@ export default function AddOrder() {
                       {showImages && (
                         <div className="mb-2 aspect-square overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
                           <img
-                            src={item.image}
+                            src={getSafeProductImageSrc(item.image)}
                             alt={item.name}
                             className="h-full w-full object-cover"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/images/product/placeholder.jpg";
-                            }}
+                            onError={handleProductImageError}
                           />
                         </div>
                       )}
@@ -664,12 +663,10 @@ export default function AddOrder() {
                     >
                       {showImages && (
                         <img
-                          src={item.image}
+                          src={getSafeProductImageSrc(item.image)}
                           alt={item.name}
                           className="h-16 w-16 rounded-lg object-cover"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = "/images/product/placeholder.jpg";
-                          }}
+                          onError={handleProductImageError}
                         />
                       )}
                       <div className="flex-1">
@@ -959,12 +956,10 @@ export default function AddOrder() {
             <div className="p-6">
               <div className="mb-4 flex gap-4">
                 <img
-                  src={selectedItem.image}
+                  src={getSafeProductImageSrc(selectedItem.image)}
                   alt={selectedItem.name}
                   className="h-24 w-24 rounded-lg object-cover"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/images/product/placeholder.jpg";
-                  }}
+                  onError={handleProductImageError}
                 />
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">

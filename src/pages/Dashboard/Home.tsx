@@ -5,6 +5,7 @@ import { QueryBoundary } from "../../components/common/QueryBoundary";
 import { StatsSkeleton } from "../../components/ui/skeletons/StatsSkeleton";
 import { ChartSkeleton } from "../../components/ui/skeletons/ChartSkeleton";
 import { TableSkeleton } from "../../components/ui/skeletons/TableSkeleton";
+import { handleProductImageError } from "../../utils/imageFallback";
 
 // Lazy load heavy components
 const EcommerceMetrics = lazy(() => import("../../components/ecommerce/EcommerceMetrics"));
@@ -65,6 +66,7 @@ export default function Home() {
                 <img 
                   src="https://img.freepik.com/free-vector/restaurant-background_23-2148067523.jpg" 
                   alt="Dashboard visualization"
+                  onError={handleProductImageError}
                   className="w-full h-full object-cover"
                 />
               </div>

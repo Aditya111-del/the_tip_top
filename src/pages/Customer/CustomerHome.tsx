@@ -4,6 +4,7 @@ import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import { useShopStatus } from '../../context/ShopStatusContext';
 import { QueryBoundary } from '../../components/common/QueryBoundary';
 import OfferBanner from '../../components/customer/OfferBanner';
+import { getSafeProductImageSrc, handleProductImageError } from '../../utils/imageFallback';
 
 export default function CustomerHome() {
   const { customer } = useCustomerAuth();
@@ -135,12 +136,11 @@ export default function CustomerHome() {
                       {/* Image Section */}
                       <div className="relative w-32 h-32 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
                         <img
-                          src={item.image || '/images/product/placeholder.jpg'}
+                          src={getSafeProductImageSrc(item.image)}
                           alt={item.name}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = '/images/product/placeholder.jpg';
-                          }}
+                          onError={handleProductImageError}
                         />
                         {!isAvailable && (
                           <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
