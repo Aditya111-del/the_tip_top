@@ -6,6 +6,7 @@ import { usePopularItemsQuery, usePublicBootstrap, useCategoriesQuery } from "..
 import { QueryBoundary } from "../components/common/QueryBoundary";
 import StandardHeader from "../components/common/StandardHeader";
 import VariantSelectionModal from "../components/customer/VariantSelectionModal";
+import WhatsAppButton from "../components/customer/WhatsAppButton";
 import CustomerFooter from "../components/common/CustomerFooter";
 import { handleProductImageError } from "../utils/imageFallback";
 
@@ -661,6 +662,9 @@ export default function LandingPage() {
 
 {/* Standard Unified Customer Footer */}
       <CustomerFooter />
+
+      {/* Floating WhatsApp Help Button */}
+      <WhatsAppButton />
 
       {/* Variant Selection Modal (Half/Full / Portion Selector) */}
       <VariantSelectionModal

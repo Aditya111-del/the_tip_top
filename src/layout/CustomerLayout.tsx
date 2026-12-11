@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import CustomerFooter from '../components/common/CustomerFooter';
 import StandardHeader from '../components/common/StandardHeader';
+import WhatsAppButton from '../components/customer/WhatsAppButton';
 
 export default function CustomerLayout() {
   return (
@@ -15,6 +16,9 @@ export default function CustomerLayout() {
 
       {/* Cohesive Dark Footer */}
       <CustomerFooter />
+
+      {/* Floating WhatsApp Help Button */}
+      <WhatsAppButton />
     </div>
   );
 }
