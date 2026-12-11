@@ -144,10 +144,10 @@ export default function CustomerMenu() {
           </div>
 
           {/* Quick Category Filter Pills */}
-          <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5 sm:gap-2 pt-1 pb-1">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 pb-1">
             {isBootstrapLoading ? (
               [1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-8 w-16 sm:w-20 rounded-full bg-neutral-200 animate-pulse flex-shrink-0" />
+                <div key={i} className="h-8 w-16 sm:w-20 rounded-full bg-neutral-200 animate-pulse" />
               ))
             ) : (
               categories.map((category) => {
@@ -157,7 +157,7 @@ export default function CustomerMenu() {
                     key={category}
                     type="button"
                     onClick={() => handleCategoryChange(category)}
-                    className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition-all flex-shrink-0 ${
+                    className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition-all ${
                       isSelected
                         ? 'bg-burgundy text-white shadow-xs'
                         : 'bg-white text-neutral-700 border border-neutral-200/90 hover:border-burgundy hover:text-burgundy'
