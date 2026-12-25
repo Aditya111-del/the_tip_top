@@ -140,13 +140,13 @@ export const ChristmasHeroDecor: React.FC = () => {
         <SketchTreeSvg flip baseDelay={0.9} />
       </div>
 
-      {/* MOBILE: Different Festive Touch — Curved Twinkling String Lights + Mini Sketch Pine Sprig */}
-      <div className="pointer-events-none lg:hidden absolute inset-x-0 top-0 z-0 overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 400 44" fill="none" className="w-full h-10 opacity-85" preserveAspectRatio="none">
+      {/* MOBILE: Different Festive Touch — Curved Twinkling String Lights + Visible Sketch Trees */}
+      <div className="pointer-events-none lg:hidden absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 400 44" fill="none" className="w-full h-11 opacity-90" preserveAspectRatio="none">
           <path
             d="M0 6 Q100 30 200 10 Q300 30 400 6"
             stroke="#2B4C3B"
-            strokeOpacity="0.35"
+            strokeOpacity="0.4"
             strokeWidth="1.4"
             className="christmas-sketch-path"
             style={{ '--sketch-len': 430, '--sketch-duration': '2.6s' } as React.CSSProperties}
@@ -167,16 +167,21 @@ export const ChristmasHeroDecor: React.FC = () => {
                   } as React.CSSProperties
                 }
               >
-                <circle cx={x} cy={y} r="6.5" fill={bulb.color} fillOpacity="0.16" />
-                <circle cx={x} cy={y} r="2.8" fill={bulb.color} fillOpacity="0.85" />
+                <circle cx={x} cy={y} r="6.5" fill={bulb.color} fillOpacity="0.18" />
+                <circle cx={x} cy={y} r="2.8" fill={bulb.color} fillOpacity="0.9" />
               </g>
             );
           })}
         </svg>
 
-        {/* Compact Mobile Sketch Mini-Tree Accent in Top-Right Corner */}
-        <div className="absolute top-6 right-2 w-16 opacity-35">
-          <SketchTreeSvg baseDelay={0.3} />
+        {/* Mobile Sketch Tree (Top-Right, Unclipped) */}
+        <div className="absolute top-8 right-2 w-24 sm:w-28 opacity-45">
+          <SketchTreeSvg baseDelay={0.2} />
+        </div>
+
+        {/* Mobile Sketch Tree (Bottom-Left) */}
+        <div className="absolute bottom-1 left-2 w-20 sm:w-24 opacity-35">
+          <SketchTreeSvg flip baseDelay={0.8} />
         </div>
       </div>
     </>
@@ -184,3 +189,4 @@ export const ChristmasHeroDecor: React.FC = () => {
 };
 
 export default ChristmasHeroDecor;
+
