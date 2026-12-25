@@ -916,3 +916,33 @@ span.flatpickr-weekday,
 .text-burgundy { color: #D8271E !important; }
 .border-burgundy { border-color: #D8271E !important; }
 .hover\:bg-burgundy-600:hover { background-color: #c42018 !important; }
+
+/* Subtle Christmas Snowfall */
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 24px), 520px, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.christmas-snowflake {
+  animation: christmas-snowfall var(--snow-duration, 10s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowflake {
+    animation: none;
+    opacity: 0.25;
+  }
+}

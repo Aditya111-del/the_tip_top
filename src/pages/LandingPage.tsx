@@ -133,6 +133,27 @@ const FAQS = [
   },
 ];
 
+// Subtle snowfall particles for the festive hero backdrop
+const HERO_SNOWFLAKES = [
+  { left: '4%', size: 'text-[11px]', duration: '11s', delay: '0s', drift: '18px', opacity: '0.55', char: '❄' },
+  { left: '9%', size: 'text-[8px]', duration: '9s', delay: '-3s', drift: '-14px', opacity: '0.45', char: '•' },
+  { left: '14%', size: 'text-[13px]', duration: '13s', delay: '-6s', drift: '24px', opacity: '0.5', char: '❄' },
+  { left: '20%', size: 'text-[9px]', duration: '10s', delay: '-2s', drift: '-18px', opacity: '0.4', char: '✦' },
+  { left: '26%', size: 'text-[12px]', duration: '12s', delay: '-8s', drift: '20px', opacity: '0.45', char: '❄' },
+  { left: '32%', size: 'text-[7px]', duration: '8.5s', delay: '-1s', drift: '-12px', opacity: '0.5', char: '•' },
+  { left: '38%', size: 'text-[14px]', duration: '14s', delay: '-5s', drift: '26px', opacity: '0.45', char: '❄' },
+  { left: '44%', size: 'text-[9px]', duration: '9.5s', delay: '-7s', drift: '-16px', opacity: '0.4', char: '✦' },
+  { left: '50%', size: 'text-[11px]', duration: '11.5s', delay: '-4s', drift: '15px', opacity: '0.5', char: '❄' },
+  { left: '56%', size: 'text-[8px]', duration: '10.5s', delay: '-9s', drift: '-20px', opacity: '0.45', char: '•' },
+  { left: '62%', size: 'text-[13px]', duration: '12.5s', delay: '-2.5s', drift: '22px', opacity: '0.55', char: '❄' },
+  { left: '68%', size: 'text-[9px]', duration: '9s', delay: '-6.5s', drift: '-15px', opacity: '0.45', char: '✦' },
+  { left: '74%', size: 'text-[12px]', duration: '13.5s', delay: '-1.5s', drift: '18px', opacity: '0.5', char: '❄' },
+  { left: '80%', size: 'text-[8px]', duration: '10s', delay: '-4.5s', drift: '-22px', opacity: '0.4', char: '•' },
+  { left: '86%', size: 'text-[14px]', duration: '11s', delay: '-7.5s', drift: '20px', opacity: '0.5', char: '❄' },
+  { left: '92%', size: 'text-[9px]', duration: '9.5s', delay: '-3.5s', drift: '-14px', opacity: '0.45', char: '✦' },
+  { left: '96%', size: 'text-[11px]', duration: '12s', delay: '-8.5s', drift: '16px', opacity: '0.5', char: '❄' },
+];
+
 export default function LandingPage() {
   const navigate = useNavigate();
   const { isAuthenticated: isCustomer, authReady: customerAuthReady, customer } = useCustomerAuth();
@@ -217,7 +238,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F5F2] text-[#1E1E1E] font-sans antialiased selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-gradient-to-b from-[#FFFDF9] via-[#F7F3EC] to-[#F4EFE6] text-[#1E1E1E] font-sans antialiased selection:bg-black selection:text-white">
       {/* =========================================================
           1. NAVIGATION BAR (Standard Header)
       ========================================================= */}
@@ -232,9 +253,36 @@ export default function LandingPage() {
       />
 
       {/* =========================================================
-          2. HERO SECTION (Auto-Rotating Slides: TipTop Food & Orchids PG)
+          2. HERO SECTION (Festive Winter Ambiance + Auto-Rotating Slides)
       ========================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-10 sm:pb-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E8] to-[#F3E9DB] border-b border-[#E7DDD0]/75">
+        {/* Subtle Festive Ambient Glows (Cranberry, Pine & Warm Gold) */}
+        <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#D8271E]/[0.06] blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-emerald-700/[0.05] blur-3xl" />
+        <div className="pointer-events-none absolute top-1/2 right-8 -translate-y-1/2 h-96 w-96 rounded-full bg-amber-400/[0.11] blur-3xl" />
+
+        {/* Subtle Falling Snow Overlay */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {HERO_SNOWFLAKES.map((flake, idx) => (
+            <span
+              key={idx}
+              className={`christmas-snowflake absolute -top-4 select-none text-sky-900/25 ${flake.size}`}
+              style={
+                {
+                  left: flake.left,
+                  '--snow-duration': flake.duration,
+                  '--snow-delay': flake.delay,
+                  '--snow-drift': flake.drift,
+                  '--snow-opacity': flake.opacity,
+                } as React.CSSProperties
+              }
+            >
+              {flake.char}
+            </span>
+          ))}
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-5 pb-10 sm:pt-10 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center min-h-[340px] sm:min-h-[420px]">
           {/* Left Column Content (Cross-fading slides) */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6">
@@ -249,9 +297,9 @@ export default function LandingPage() {
                 aria-hidden={heroSlide !== 0}
               >
                 {/* Tagline Badge */}
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
-                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
-                  HOME-COOKED • MADE FRESH DAILY
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-white/80 border border-[#E7DDD0] shadow-2xs text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600"></span>
+                  ❄️ HOME-COOKED • FESTIVE SPECIALS
                 </div>
 
                 {/* Main Title */}
@@ -290,9 +338,9 @@ export default function LandingPage() {
                 aria-hidden={heroSlide !== 1}
               >
                 {/* Tagline Badge */}
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
-                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
-                  COMFORTABLE LIVING • NEAR LPU
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-white/80 border border-[#E7DDD0] shadow-2xs text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600"></span>
+                  🎄 COMFORTABLE LIVING • NEAR LPU
                 </div>
 
                 {/* Main Title */}
@@ -355,10 +403,11 @@ export default function LandingPage() {
               }`}
               aria-hidden={heroSlide !== 0}
             >
+              <div className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-amber-300/25 via-rose-200/20 to-emerald-200/20 blur-2xl" />
               <img
                 src="/heroImage.webp"
                 alt="Fresh Delicacy"
-                className="w-full h-auto max-h-[460px] object-contain drop-shadow-2xl transition-transform hover:scale-105 duration-500"
+                className="relative w-full h-auto max-h-[460px] object-contain drop-shadow-2xl transition-transform hover:scale-105 duration-500"
                 loading="eager"
               />
             </div>
@@ -406,6 +455,7 @@ export default function LandingPage() {
               </div>
             </a>
           </div>
+        </div>
         </div>
       </section>
 
