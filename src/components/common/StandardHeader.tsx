@@ -174,6 +174,22 @@ export const StandardHeader: React.FC<StandardHeaderProps> = ({
           {/* Custom right slot if provided */}
           {rightSlot}
 
+          {/* Orchids Residency External Link */}
+          <a
+            href="https://orchids-f.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Orchids Residency"
+            title="Visit Orchids Residency"
+            className="inline-flex items-center px-2 sm:px-3 py-1 rounded-full bg-white border border-neutral-200/90 hover:border-burgundy transition-all shadow-2xs shrink-0"
+          >
+            <img
+              src="/images/logo/orchids-residency.png"
+              alt="Orchids Residency"
+              className="h-4 sm:h-5 w-auto object-contain"
+            />
+          </a>
+
           {/* Shop Status Indicator (Kitchen Open / Closed) */}
           {showShopStatus && (
             <span
