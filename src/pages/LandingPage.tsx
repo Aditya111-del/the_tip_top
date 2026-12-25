@@ -443,7 +443,7 @@ export default function LandingPage() {
                 {/* Large Crisp Logo */}
                 <div className="w-full py-2 sm:py-4 flex items-center justify-center">
                   <img
-                    src="/images/logo/orchids-residency.png"
+                    src="/images/logo/the-tip-top-homes.png"
                     alt="The Tip Top Homes"
                     className="w-[92%] sm:w-[88%] max-w-[460px] h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
                   />

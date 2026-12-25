@@ -184,7 +184,7 @@ export const StandardHeader: React.FC<StandardHeaderProps> = ({
             className="inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-white border border-neutral-200/90 hover:border-burgundy transition-all shadow-2xs shrink-0"
           >
             <img
-              src="/images/logo/orchids-residency.png"
+              src="/images/logo/the-tip-top-homes.png"
               alt="The Tip Top Homes"
               className="h-7 sm:h-8 w-auto object-contain mix-blend-multiply"
             />
