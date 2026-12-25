@@ -174,18 +174,18 @@ export const StandardHeader: React.FC<StandardHeaderProps> = ({
           {/* Custom right slot if provided */}
           {rightSlot}
 
-          {/* Orchids Residency External Link */}
+          {/* The Tip Top Homes External Link */}
           <a
             href="https://orchids-f.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Orchids Residency"
-            title="Visit Orchids Residency"
+            aria-label="The Tip Top Homes"
+            title="Visit The Tip Top Homes"
             className="inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-white border border-neutral-200/90 hover:border-burgundy transition-all shadow-2xs shrink-0"
           >
             <img
               src="/images/logo/orchids-residency.png"
-              alt="Orchids Residency"
+              alt="The Tip Top Homes"
               className="h-7 sm:h-8 w-auto object-contain mix-blend-multiply"
             />
           </a>

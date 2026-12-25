@@ -350,12 +350,12 @@ export default function LandingPage() {
                 {/* Main Title */}
                 <h1 className="text-3xl sm:text-5xl xl:text-[68px] font-extrabold text-neutral-900 tracking-tight leading-[1.1]">
                   Now book PG<br />
-                  <span className="text-burgundy">with Orchids.</span>
+                  <span className="text-burgundy">with Tip Top Homes.</span>
                 </h1>
 
                 {/* Subtitle */}
                 <p className="text-xs sm:text-base text-neutral-600 max-w-lg leading-relaxed">
-                  Looking for a comfortable, well-furnished stay near campus? Explore rooms, amenities, and instant PG booking at Orchids Residency.
+                  Looking for a comfortable, well-furnished stay near campus? Explore rooms, amenities, and instant PG booking at The Tip Top Homes.
                 </p>
 
                 {/* CTA Button */}
@@ -389,7 +389,7 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => setHeroSlide(1)}
-                aria-label="Show Orchids Residency PG slide"
+                aria-label="Show The Tip Top Homes PG slide"
                 className={`h-2 rounded-full transition-all duration-300 ${
                   heroSlide === 1 ? 'w-7 bg-burgundy' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
                 }`}
@@ -421,7 +421,7 @@ export default function LandingPage() {
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={heroSlide === 1 ? 0 : -1}
-              aria-label="Visit Orchids Residency"
+              aria-label="Visit The Tip Top Homes"
               aria-hidden={heroSlide !== 1}
               className={`col-start-1 row-start-1 group relative w-full max-w-xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF2E1] to-[#F3E4C8] p-6 sm:p-10 shadow-2xl border border-[#E5D5B5] transition-all duration-700 ease-in-out hover:shadow-[0_24px_60px_-15px_rgba(74,26,35,0.22)] ${
                 heroSlide === 1
@@ -444,7 +444,7 @@ export default function LandingPage() {
                 <div className="w-full py-2 sm:py-4 flex items-center justify-center">
                   <img
                     src="/images/logo/orchids-residency.png"
-                    alt="Orchids Residency"
+                    alt="The Tip Top Homes"
                     className="w-[92%] sm:w-[88%] max-w-[460px] h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
