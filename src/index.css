@@ -945,4 +945,65 @@ span.flatpickr-weekday,
     animation: none;
     opacity: 0.25;
   }
+  .christmas-sketch-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .christmas-twinkle {
+    animation: none !important;
+  }
+}
+
+/* Slow Sketch-Draw Animation for Christmas Trees */
+@keyframes christmas-sketch-draw {
+  0% {
+    stroke-dashoffset: var(--sketch-len, 600);
+    opacity: 0.15;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes christmas-sketch-fade {
+  0%, 55% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.christmas-sketch-path {
+  stroke-dasharray: var(--sketch-len, 600);
+  stroke-dashoffset: var(--sketch-len, 600);
+  animation: christmas-sketch-draw var(--sketch-duration, 4.5s) cubic-bezier(0.35, 0, 0.25, 1) var(--sketch-delay, 0s) forwards;
+}
+
+.christmas-sketch-fade {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: christmas-sketch-fade 4.5s ease-out forwards;
+}
+
+.christmas-twinkle {
+  animation: christmas-twinkle var(--twinkle-duration, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
 }

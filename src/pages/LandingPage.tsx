@@ -7,6 +7,7 @@ import { QueryBoundary } from "../components/common/QueryBoundary";
 import StandardHeader from "../components/common/StandardHeader";
 import VariantSelectionModal from "../components/customer/VariantSelectionModal";
 import WhatsAppButton from "../components/customer/WhatsAppButton";
+import ChristmasHeroDecor from "../components/customer/ChristmasHeroDecor";
 import CustomerFooter from "../components/common/CustomerFooter";
 import { handleProductImageError } from "../utils/imageFallback";
 
@@ -266,7 +267,7 @@ export default function LandingPage() {
           {HERO_SNOWFLAKES.map((flake, idx) => (
             <span
               key={idx}
-              className={`christmas-snowflake absolute -top-4 select-none text-sky-900/25 ${flake.size}`}
+              className={`christmas-snowflake absolute -top-4 select-none text-slate-600/35 drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] ${flake.size}`}
               style={
                 {
                   left: flake.left,
@@ -281,6 +282,9 @@ export default function LandingPage() {
             </span>
           ))}
         </div>
+
+        {/* Desktop Side Sketch Christmas Trees & Mobile Festive Garland */}
+        <ChristmasHeroDecor />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-5 pb-10 sm:pt-10 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center min-h-[340px] sm:min-h-[420px]">
