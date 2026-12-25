@@ -236,10 +236,18 @@ export default function LandingPage() {
       ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-10 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center min-h-[340px] sm:min-h-[420px]">
-          {/* Left Column Content */}
+          {/* Left Column Content (Cross-fading slides) */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6">
-            {heroSlide === 0 ? (
-              <div key="slide-food" className="space-y-4 sm:space-y-6 transition-all duration-500">
+            <div className="grid">
+              {/* Slide 0: TipTop Food */}
+              <div
+                className={`col-start-1 row-start-1 space-y-4 sm:space-y-6 transition-all duration-700 ease-in-out ${
+                  heroSlide === 0
+                    ? 'opacity-100 translate-y-0 pointer-events-auto z-10'
+                    : 'opacity-0 translate-y-2 pointer-events-none z-0'
+                }`}
+                aria-hidden={heroSlide !== 0}
+              >
                 {/* Tagline Badge */}
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
@@ -261,6 +269,7 @@ export default function LandingPage() {
                 <div className="pt-1 sm:pt-2">
                   <Link
                     to="/customer/menu"
+                    tabIndex={heroSlide === 0 ? 0 : -1}
                     className="inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-burgundy text-white font-semibold text-xs sm:text-sm hover:bg-burgundy-600 transition-all shadow-md group"
                   >
                     <span>Order Now</span>
@@ -270,8 +279,16 @@ export default function LandingPage() {
                   </Link>
                 </div>
               </div>
-            ) : (
-              <div key="slide-orchids" className="space-y-4 sm:space-y-6 transition-all duration-500">
+
+              {/* Slide 1: Orchids Residency PG */}
+              <div
+                className={`col-start-1 row-start-1 space-y-4 sm:space-y-6 transition-all duration-700 ease-in-out ${
+                  heroSlide === 1
+                    ? 'opacity-100 translate-y-0 pointer-events-auto z-10'
+                    : 'opacity-0 translate-y-2 pointer-events-none z-0'
+                }`}
+                aria-hidden={heroSlide !== 1}
+              >
                 {/* Tagline Badge */}
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
@@ -295,6 +312,7 @@ export default function LandingPage() {
                     href="https://orchids-f.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
+                    tabIndex={heroSlide === 1 ? 0 : -1}
                     className="inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-burgundy text-white font-semibold text-xs sm:text-sm hover:bg-burgundy-600 transition-all shadow-md group"
                   >
                     <span>Book Now</span>
@@ -304,7 +322,7 @@ export default function LandingPage() {
                   </a>
                 </div>
               </div>
-            )}
+            </div>
 
             {/* Slide Switcher Dots */}
             <div className="flex items-center gap-2 pt-2">
@@ -312,7 +330,7 @@ export default function LandingPage() {
                 type="button"
                 onClick={() => setHeroSlide(0)}
                 aria-label="Show TipTop Food slide"
-                className={`h-2 rounded-full transition-all ${
+                className={`h-2 rounded-full transition-all duration-300 ${
                   heroSlide === 0 ? 'w-7 bg-burgundy' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
                 }`}
               />
@@ -320,66 +338,73 @@ export default function LandingPage() {
                 type="button"
                 onClick={() => setHeroSlide(1)}
                 aria-label="Show Orchids Residency PG slide"
-                className={`h-2 rounded-full transition-all ${
+                className={`h-2 rounded-full transition-all duration-300 ${
                   heroSlide === 1 ? 'w-7 bg-burgundy' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
                 }`}
               />
             </div>
           </div>
 
-          {/* Right Column Showcase (Food Image <-> Orchids Residency Logo) */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
-            {heroSlide === 0 ? (
-              <div
-                key="img-food"
-                className="relative w-full max-w-xl flex items-center justify-center transition-transform hover:scale-105 duration-500"
-              >
-                <img
-                  src="/heroImage.webp"
-                  alt="Fresh Delicacy"
-                  className="w-full h-auto max-h-[460px] object-contain drop-shadow-2xl"
-                  loading="eager"
-                />
-              </div>
-            ) : (
-              <a
-                key="img-orchids"
-                href="https://orchids-f.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Orchids Residency"
-                className="group relative w-full max-w-xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF2E1] to-[#F3E4C8] p-6 sm:p-10 shadow-2xl border border-[#E5D5B5] transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_24px_60px_-15px_rgba(74,26,35,0.22)]"
-              >
-                {/* Subtle decorative corner glow */}
-                <div className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-[#C69C4D]/15 blur-2xl" />
-                <div className="pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-burgundy/10 blur-2xl" />
+          {/* Right Column Showcase (Cross-fading Food Image <-> Orchids Residency Tile) */}
+          <div className="lg:col-span-6 relative grid items-center justify-items-center">
+            <div
+              className={`col-start-1 row-start-1 relative w-full max-w-xl flex items-center justify-center transition-all duration-700 ease-in-out ${
+                heroSlide === 0
+                  ? 'opacity-100 scale-100 pointer-events-auto z-10'
+                  : 'opacity-0 scale-95 pointer-events-none z-0'
+              }`}
+              aria-hidden={heroSlide !== 0}
+            >
+              <img
+                src="/heroImage.webp"
+                alt="Fresh Delicacy"
+                className="w-full h-auto max-h-[460px] object-contain drop-shadow-2xl transition-transform hover:scale-105 duration-500"
+                loading="eager"
+              />
+            </div>
 
-                <div className="relative flex flex-col items-center text-center gap-5 sm:gap-6">
-                  {/* Top Tag */}
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A1A23]/8 px-3.5 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#4A1A23]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C69C4D]" />
-                    Official Stay Partner
-                  </span>
+            <a
+              href="https://orchids-f.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={heroSlide === 1 ? 0 : -1}
+              aria-label="Visit Orchids Residency"
+              aria-hidden={heroSlide !== 1}
+              className={`col-start-1 row-start-1 group relative w-full max-w-xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF2E1] to-[#F3E4C8] p-6 sm:p-10 shadow-2xl border border-[#E5D5B5] transition-all duration-700 ease-in-out hover:shadow-[0_24px_60px_-15px_rgba(74,26,35,0.22)] ${
+                heroSlide === 1
+                  ? 'opacity-100 scale-100 pointer-events-auto z-10'
+                  : 'opacity-0 scale-95 pointer-events-none z-0'
+              }`}
+            >
+              {/* Subtle decorative corner glow */}
+              <div className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-[#C69C4D]/15 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-burgundy/10 blur-2xl" />
 
-                  {/* Large Crisp Logo */}
-                  <div className="w-full py-2 sm:py-4 flex items-center justify-center">
-                    <img
-                      src="/images/logo/orchids-residency.png"
-                      alt="Orchids Residency"
-                      className="w-[92%] sm:w-[88%] max-w-[460px] h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
+              <div className="relative flex flex-col items-center text-center gap-5 sm:gap-6">
+                {/* Top Tag */}
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A1A23]/8 px-3.5 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#4A1A23]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C69C4D]" />
+                  Official Stay Partner
+                </span>
 
-                  {/* Bottom Feature Chips + Link Hint */}
-                  <div className="w-full pt-4 border-t border-[#E5D5B5]/80 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-semibold text-[#5C3D2E]">
-                    <span>Furnished Rooms • Wi-Fi • Near LPU</span>
-                    <span className="inline-flex items-center gap-1 font-extrabold text-burgundy group-hover:translate-x-0.5 transition-transform">
-                      Visit Site →
-                    </span>
-                  </div>
+                {/* Large Crisp Logo */}
+                <div className="w-full py-2 sm:py-4 flex items-center justify-center">
+                  <img
+                    src="/images/logo/orchids-residency.png"
+                    alt="Orchids Residency"
+                    className="w-[92%] sm:w-[88%] max-w-[460px] h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-              </a>
-            )}
+
+                {/* Bottom Feature Chips + Link Hint */}
+                <div className="w-full pt-4 border-t border-[#E5D5B5]/80 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-semibold text-[#5C3D2E]">
+                  <span>Furnished Rooms • Wi-Fi • Near LPU</span>
+                  <span className="inline-flex items-center gap-1 font-extrabold text-burgundy group-hover:translate-x-0.5 transition-transform">
+                    Visit Site →
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
       </section>
