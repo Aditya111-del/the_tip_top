@@ -143,7 +143,6 @@ export default function LandingPage() {
 
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [heroSlide, setHeroSlide] = useState<0 | 1>(0);
-  const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [cartItems, setCartItems] = useState<any[]>([]);
@@ -166,12 +165,11 @@ export default function LandingPage() {
   }, []);
 
   useEffect(() => {
-    if (isHeroPaused) return;
     const timer = setInterval(() => {
       setHeroSlide((prev) => (prev === 0 ? 1 : 0));
-    }, 5000);
+    }, 3500);
     return () => clearInterval(timer);
-  }, [isHeroPaused]);
+  }, []);
 
   const isAuthReady = isCustomer ? customerAuthReady : isAdmin ? adminAuthReady : (customerAuthReady && adminAuthReady);
   const headerAuthReady = isAuthReady && !isBootstrapLoading;
@@ -236,16 +234,12 @@ export default function LandingPage() {
       {/* =========================================================
           2. HERO SECTION (Auto-Rotating Slides: TipTop Food & Orchids PG)
       ========================================================= */}
-      <section
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-10 sm:pb-20"
-        onMouseEnter={() => setIsHeroPaused(true)}
-        onMouseLeave={() => setIsHeroPaused(false)}
-      >
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-10 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center min-h-[340px] sm:min-h-[420px]">
           {/* Left Column Content */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             {heroSlide === 0 ? (
-              <div key="slide-food" className="space-y-4 sm:space-y-6 animate-fadeIn">
+              <div key="slide-food" className="space-y-4 sm:space-y-6 transition-all duration-500">
                 {/* Tagline Badge */}
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
@@ -277,7 +271,7 @@ export default function LandingPage() {
                 </div>
               </div>
             ) : (
-              <div key="slide-orchids" className="space-y-4 sm:space-y-6 animate-fadeIn">
+              <div key="slide-orchids" className="space-y-4 sm:space-y-6 transition-all duration-500">
                 {/* Tagline Badge */}
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
@@ -338,7 +332,7 @@ export default function LandingPage() {
             {heroSlide === 0 ? (
               <div
                 key="img-food"
-                className="relative w-full max-w-xl flex items-center justify-center transition-transform hover:scale-105 duration-500 animate-fadeIn"
+                className="relative w-full max-w-xl flex items-center justify-center transition-transform hover:scale-105 duration-500"
               >
                 <img
                   src="/heroImage.webp"
@@ -354,7 +348,7 @@ export default function LandingPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Orchids Residency"
-                className="relative w-full max-w-lg flex items-center justify-center rounded-3xl bg-white px-8 py-12 sm:px-14 sm:py-16 shadow-xl border border-neutral-200/80 transition-transform hover:scale-105 duration-500 animate-fadeIn"
+                className="relative w-full max-w-lg flex items-center justify-center rounded-3xl bg-white px-8 py-12 sm:px-14 sm:py-16 shadow-xl border border-neutral-200/80 transition-transform hover:scale-105 duration-500"
               >
                 <img
                   src="/images/logo/orchids-residency.png"
