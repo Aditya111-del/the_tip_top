@@ -142,6 +142,8 @@ export default function LandingPage() {
   const categoriesQuery = useCategoriesQuery();
 
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
+  const [heroSlide, setHeroSlide] = useState<0 | 1>(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [cartItems, setCartItems] = useState<any[]>([]);
@@ -162,6 +164,14 @@ export default function LandingPage() {
     window.addEventListener('cartUpdated', handleUpdate);
     return () => window.removeEventListener('cartUpdated', handleUpdate);
   }, []);
+
+  useEffect(() => {
+    if (isHeroPaused) return;
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev === 0 ? 1 : 0));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isHeroPaused]);
 
   const isAuthReady = isCustomer ? customerAuthReady : isAdmin ? adminAuthReady : (customerAuthReady && adminAuthReady);
   const headerAuthReady = isAuthReady && !isBootstrapLoading;
@@ -224,54 +234,135 @@ export default function LandingPage() {
       />
 
       {/* =========================================================
-          2. HERO SECTION
+          2. HERO SECTION (Auto-Rotating Slides: TipTop Food & Orchids PG)
       ========================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-10 sm:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      <section
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-10 sm:pb-20"
+        onMouseEnter={() => setIsHeroPaused(true)}
+        onMouseLeave={() => setIsHeroPaused(false)}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center min-h-[340px] sm:min-h-[420px]">
           {/* Left Column Content */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6">
-            {/* Tagline Badge */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
-              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
-              HOME-COOKED • MADE FRESH DAILY
-            </div>
+            {heroSlide === 0 ? (
+              <div key="slide-food" className="space-y-4 sm:space-y-6 animate-fadeIn">
+                {/* Tagline Badge */}
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
+                  HOME-COOKED • MADE FRESH DAILY
+                </div>
 
-            {/* Main Title */}
-            <h1 className="text-3xl sm:text-5xl xl:text-[68px] font-extrabold text-neutral-900 tracking-tight leading-[1.1]">
-              Real food,<br />
-              <span className="text-burgundy">made to crave.</span>
-            </h1>
+                {/* Main Title */}
+                <h1 className="text-3xl sm:text-5xl xl:text-[68px] font-extrabold text-neutral-900 tracking-tight leading-[1.1]">
+                  Real food,<br />
+                  <span className="text-burgundy">made to crave.</span>
+                </h1>
 
-            {/* Subtitle */}
-            <p className="text-xs sm:text-base text-neutral-600 max-w-lg leading-relaxed">
-              No dull meals, no waiting too long — just fresh, delicious food made for every craving delivered straight to your door.
-            </p>
+                {/* Subtitle */}
+                <p className="text-xs sm:text-base text-neutral-600 max-w-lg leading-relaxed">
+                  No dull meals, no waiting too long — just fresh, delicious food made for every craving delivered straight to your door.
+                </p>
 
-            {/* CTA Buttons */}
-            <div className="pt-1 sm:pt-2">
-              <Link
-                to="/customer/menu"
-                className="inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-burgundy text-white font-semibold text-xs sm:text-sm hover:bg-burgundy-600 transition-all shadow-md group"
-              >
-                <span>Order Now</span>
-                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </Link>
+                {/* CTA Button */}
+                <div className="pt-1 sm:pt-2">
+                  <Link
+                    to="/customer/menu"
+                    className="inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-burgundy text-white font-semibold text-xs sm:text-sm hover:bg-burgundy-600 transition-all shadow-md group"
+                  >
+                    <span>Order Now</span>
+                    <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div key="slide-orchids" className="space-y-4 sm:space-y-6 animate-fadeIn">
+                {/* Tagline Badge */}
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-burgundy">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-burgundy"></span>
+                  COMFORTABLE LIVING • NEAR LPU
+                </div>
+
+                {/* Main Title */}
+                <h1 className="text-3xl sm:text-5xl xl:text-[68px] font-extrabold text-neutral-900 tracking-tight leading-[1.1]">
+                  Now book PG<br />
+                  <span className="text-burgundy">with Orchids.</span>
+                </h1>
+
+                {/* Subtitle */}
+                <p className="text-xs sm:text-base text-neutral-600 max-w-lg leading-relaxed">
+                  Looking for a comfortable, well-furnished stay near campus? Explore rooms, amenities, and instant PG booking at Orchids Residency.
+                </p>
+
+                {/* CTA Button */}
+                <div className="pt-1 sm:pt-2">
+                  <a
+                    href="https://orchids-f.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-burgundy text-white font-semibold text-xs sm:text-sm hover:bg-burgundy-600 transition-all shadow-md group"
+                  >
+                    <span>Book Now</span>
+                    <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {/* Slide Switcher Dots */}
+            <div className="flex items-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setHeroSlide(0)}
+                aria-label="Show TipTop Food slide"
+                className={`h-2 rounded-full transition-all ${
+                  heroSlide === 0 ? 'w-7 bg-burgundy' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setHeroSlide(1)}
+                aria-label="Show Orchids Residency PG slide"
+                className={`h-2 rounded-full transition-all ${
+                  heroSlide === 1 ? 'w-7 bg-burgundy' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
+                }`}
+              />
             </div>
           </div>
 
-          {/* Right Column Dish Showcase */}
+          {/* Right Column Showcase (Food Image <-> Orchids Residency Logo) */}
           <div className="lg:col-span-6 relative flex items-center justify-center">
-            {/* Hero Main Food Photo - Clean transparent showcase without background box/shadow */}
-            <div className="relative w-full max-w-xl flex items-center justify-center transition-transform hover:scale-105 duration-500">
-              <img
-                src="/heroImage.webp"
-                alt="Fresh Delicacy"
-                className="w-full h-auto max-h-[460px] object-contain drop-shadow-2xl"
-                loading="eager"
-              />
-            </div>
+            {heroSlide === 0 ? (
+              <div
+                key="img-food"
+                className="relative w-full max-w-xl flex items-center justify-center transition-transform hover:scale-105 duration-500 animate-fadeIn"
+              >
+                <img
+                  src="/heroImage.webp"
+                  alt="Fresh Delicacy"
+                  className="w-full h-auto max-h-[460px] object-contain drop-shadow-2xl"
+                  loading="eager"
+                />
+              </div>
+            ) : (
+              <a
+                key="img-orchids"
+                href="https://orchids-f.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Orchids Residency"
+                className="relative w-full max-w-lg flex items-center justify-center rounded-3xl bg-white px-8 py-12 sm:px-14 sm:py-16 shadow-xl border border-neutral-200/80 transition-transform hover:scale-105 duration-500 animate-fadeIn"
+              >
+                <img
+                  src="/images/logo/orchids-residency.png"
+                  alt="Orchids Residency"
+                  className="w-full max-w-[340px] h-auto object-contain"
+                />
+              </a>
+            )}
           </div>
         </div>
       </section>

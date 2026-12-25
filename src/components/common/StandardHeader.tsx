@@ -181,12 +181,12 @@ export const StandardHeader: React.FC<StandardHeaderProps> = ({
             rel="noopener noreferrer"
             aria-label="Orchids Residency"
             title="Visit Orchids Residency"
-            className="inline-flex items-center px-2 sm:px-3 py-1 rounded-full bg-white border border-neutral-200/90 hover:border-burgundy transition-all shadow-2xs shrink-0"
+            className="inline-flex items-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white border border-neutral-200/90 hover:border-burgundy transition-all shadow-2xs shrink-0"
           >
             <img
               src="/images/logo/orchids-residency.png"
               alt="Orchids Residency"
-              className="h-4 sm:h-5 w-auto object-contain"
+              className="h-7 sm:h-8 w-auto object-contain"
             />
           </a>
 
