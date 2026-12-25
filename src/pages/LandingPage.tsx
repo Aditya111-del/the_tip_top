@@ -449,6 +449,11 @@ export default function LandingPage() {
                   />
                 </div>
 
+                {/* New Year Offer Pill */}
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-burgundy text-white px-3.5 py-1 text-[11px] sm:text-xs font-bold tracking-wide shadow-xs">
+                  🎉 ₹1,000 OFF from 1st January
+                </span>
+
                 {/* Bottom Feature Chips + Link Hint */}
                 <div className="w-full pt-4 border-t border-[#E5D5B5]/80 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-semibold text-[#5C3D2E]">
                   <span>Furnished Rooms • Wi-Fi • Near LPU</span>
