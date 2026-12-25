@@ -348,13 +348,36 @@ export default function LandingPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Orchids Residency"
-                className="relative w-full max-w-lg flex items-center justify-center rounded-3xl bg-white px-8 py-12 sm:px-14 sm:py-16 shadow-xl border border-neutral-200/80 transition-transform hover:scale-105 duration-500"
+                className="group relative w-full max-w-xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF2E1] to-[#F3E4C8] p-6 sm:p-10 shadow-2xl border border-[#E5D5B5] transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_24px_60px_-15px_rgba(74,26,35,0.22)]"
               >
-                <img
-                  src="/images/logo/orchids-residency.png"
-                  alt="Orchids Residency"
-                  className="w-full max-w-[340px] h-auto object-contain"
-                />
+                {/* Subtle decorative corner glow */}
+                <div className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-[#C69C4D]/15 blur-2xl" />
+                <div className="pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-burgundy/10 blur-2xl" />
+
+                <div className="relative flex flex-col items-center text-center gap-5 sm:gap-6">
+                  {/* Top Tag */}
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A1A23]/8 px-3.5 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#4A1A23]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C69C4D]" />
+                    Official Stay Partner
+                  </span>
+
+                  {/* Large Crisp Logo */}
+                  <div className="w-full py-2 sm:py-4 flex items-center justify-center">
+                    <img
+                      src="/images/logo/orchids-residency.png"
+                      alt="Orchids Residency"
+                      className="w-[92%] sm:w-[88%] max-w-[460px] h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Bottom Feature Chips + Link Hint */}
+                  <div className="w-full pt-4 border-t border-[#E5D5B5]/80 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-semibold text-[#5C3D2E]">
+                    <span>Furnished Rooms • Wi-Fi • Near LPU</span>
+                    <span className="inline-flex items-center gap-1 font-extrabold text-burgundy group-hover:translate-x-0.5 transition-transform">
+                      Visit Site →
+                    </span>
+                  </div>
+                </div>
               </a>
             )}
           </div>
