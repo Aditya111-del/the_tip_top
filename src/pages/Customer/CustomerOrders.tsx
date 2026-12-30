@@ -35,9 +35,14 @@ export default function CustomerOrders() {
   
   const ordersQuery = useMyOrdersQuery({ sort: '-createdAt', limit: 50 });
 
+  const activeOrderIds = (ordersQuery.data?.orders || [])
+    .filter((o: any) => !['DELIVERED', 'COMPLETED', 'CANCELLED'].includes((o.status || '').toUpperCase()))
+    .map((o: any) => o._id || o.id)
+    .filter(Boolean);
+
   useCustomerOrderSocket(() => {
     queryClient.invalidateQueries({ queryKey: ['customer', 'orders'] });
-  });
+  }, activeOrderIds);
 
   return (
     <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-12 py-5 sm:py-10 font-sans">

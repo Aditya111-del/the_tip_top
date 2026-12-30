@@ -280,7 +280,7 @@ export default function ItemDetails() {
                     {
                       menuItemId: item._id,
                       name: item.name,
-                      price: orchestrator.selection.variant.price || item.price || 120,
+                      price: orchestrator.selection.variant.price || item.priceVariants?.[0]?.price || 120,
                       quantity: orchestrator.selection.quantity.value || 1,
                       selectedVariant: selectedVariantName,
                       image: item.image,

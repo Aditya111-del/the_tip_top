@@ -135,7 +135,7 @@ export default function ChangePasswordCard() {
               type={showPasswords ? "text" : "password"}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Enter new password (min 6 characters)"
+              placeholder="Min 8 chars: A-Z, a-z, 0-9 & @$!%*?&"
               disabled={loading}
             />
             <button

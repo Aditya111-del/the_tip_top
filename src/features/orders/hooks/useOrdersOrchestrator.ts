@@ -6,6 +6,7 @@ import {
   useTodayOrdersQuery,
   useAllOrdersQuery 
 } from '../../../hooks/useAppDataQueries';
+import { useAdminOrderSocket } from '../../../hooks/useAdminOrderSocket';
 import { 
   updateOrderStatus, 
   bulkUpdateOrderStatus, 
@@ -22,6 +23,9 @@ export function useOrdersOrchestrator() {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const { showToast } = useToast();
+
+  // Connect live order updates for admin dashboard
+  useAdminOrderSocket();
   
   // View State
   const tab = (searchParams.get('tab') as 'today' | 'all') || 'today';
