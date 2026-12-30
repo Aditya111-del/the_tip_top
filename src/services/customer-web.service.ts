@@ -115,10 +115,21 @@ const applyMenuSort = (items: MenuItem[], sort?: string): MenuItem[] => {
   }
 };
 
+const customerAuthHeaders = (includeJsonContentType = false): Record<string, string> => {
+  const token = getAccessToken('customer');
+  return {
+    ...(includeJsonContentType ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+};
+
 const getAllMenuSnapshot = async (): Promise<MenuItem[]> => {
   return dedupeRequest('customer:menu-all', async () => {
     const response = await apiRequest(`/menu/all?limit=${FULL_MENU_LIMIT}`);
     const data = await parseApiResponse(response);
+    if (!response.ok || data.status !== 'success') {
+      throw new Error(data?.message || 'Failed to fetch menu');
+    }
     const items = data?.data?.menuItems || [];
 
     return items.map((item: any) => ({
@@ -175,7 +186,7 @@ export interface CreateGuestOrderData {
     quantity: number;
     subtotal?: number;
   }>;
-  orderType?: 'DELIVERY' | 'PICKUP';
+  orderType?: 'DELIVERY' | 'TAKEAWAY';
   deliveryAddress: DeliveryAddress;
   paymentMethod: string;
   specialInstructions?: string;
@@ -301,36 +312,28 @@ export const getMenuItems = async (params: {
  * Get single menu item by ID
  */
 export const getMenuItem = async (id: string): Promise<MenuItem> => {
-  try {
-    const response = await apiRequest(`/menu/${id}`);
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.menuItem) {
-      return data.data.menuItem;
-    }
-    
-    throw new Error('Menu item not found');
-  } catch (error) {
-    throw error;
+  const response = await apiRequest(`/menu/${id}`);
+  const data = await parseApiResponse(response);
+
+  if (response.ok && data.status === 'success' && data.data?.menuItem) {
+    return data.data.menuItem;
   }
+
+  throw new Error(data?.message || 'Menu item not found');
 };
 
 /**
  * Get menu item by slug
  */
 export const getMenuItemBySlug = async (slug: string): Promise<MenuItem> => {
-  try {
-    const response = await apiRequest(`/menu/slug/${slug}`);
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.menuItem) {
-      return data.data.menuItem;
-    }
-    
-    throw new Error('Menu item not found');
-  } catch (error) {
-    throw error;
+  const response = await apiRequest(`/menu/slug/${slug}`);
+  const data = await parseApiResponse(response);
+
+  if (response.ok && data.status === 'success' && data.data?.menuItem) {
+    return data.data.menuItem;
   }
+
+  throw new Error(data?.message || 'Menu item not found');
 };
 
 /**
@@ -341,15 +344,15 @@ export const getCategories = async (): Promise<string[]> => {
     return await dedupeRequest('customer:menu-categories', async () => {
       const response = await apiRequest('/menu/categories/all');
       const data = await parseApiResponse(response);
-      
-      if (data.status === 'success' && data.data?.categories) {
-        return data.data.categories;
+
+      if (!response.ok || data.status !== 'success') {
+        throw new Error(data?.message || 'Failed to fetch categories');
       }
-      
-      return [];
+
+      return data.data?.categories || [];
     }, 30000);
   } catch (error) {
-    return [];
+    logger.warn('Failed to fetch categories', { error });
     return [];
   }
 };
@@ -361,14 +364,14 @@ export const getPopularItems = async (limit: number = 10): Promise<MenuItem[]> =
   try {
     const response = await apiRequest(`/menu/popular/items?limit=${limit}`);
     const data = await parseApiResponse(response);
-    
+
     if (data.status === 'success' && data.data?.menuItems) {
       return data.data.menuItems;
     }
-    
+
     return [];
   } catch (error) {
-    return [];
+    logger.warn('Failed to fetch popular items', { error });
     return [];
   }
 };
@@ -386,7 +389,7 @@ export const getMenuItemsByCategory = async (category: string, limit: number = 2
     });
     return response.data?.menuItems || [];
   } catch (error) {
-    return [];
+    logger.warn('Failed to fetch menu items by category', { error });
     return [];
   }
 };
@@ -409,7 +412,7 @@ export const searchMenu = async (query: string, limit: number = 50): Promise<Men
 
     return response.data?.menuItems || [];
   } catch (error) {
-    return [];
+    logger.warn('Menu search failed', { error });
     return [];
   }
 };
@@ -419,6 +422,34 @@ export const searchMenu = async (query: string, limit: number = 50): Promise<Men
  * ORDER SERVICES
  * ========================================
  */
+
+const extractOrderOrThrow = (
+  data: any,
+  fallbackMessage: string,
+  validationLogLabel: string
+): Order => {
+  if (data?.status === 'success' && data?.data?.order) {
+    return data.data.order;
+  }
+
+  // Backend returns HTTP 409 with status: 'duplicate_warning' when recent identical order detected
+  if ((data?.status as string) === 'duplicate_warning') {
+    const dupErr: any = new Error(data.message);
+    dupErr.isDuplicateWarning = true;
+    dupErr.duplicateData = data.data;
+    throw dupErr;
+  }
+
+  if (data?.errors && Array.isArray(data.errors)) {
+    const errorMessages = data.errors
+      .map((err: any) => err.message || err.msg || JSON.stringify(err))
+      .join(', ');
+    logger.warn(validationLogLabel);
+    throw new Error(`Validation failed: ${errorMessages}`);
+  }
+
+  throw new Error(data?.message || fallbackMessage);
+};
 
 /**
  * Create a new order (authenticated customer)
@@ -435,33 +466,13 @@ export const createOrder = async (orderData: CreateOrderData): Promise<Order> =>
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${customerToken}`
+        Authorization: `Bearer ${customerToken}`,
       },
       body: JSON.stringify(orderData),
     });
-    
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.order) {
-      return data.data.order;
-    }
 
-    // Handle duplicate order confirmation warning
-    if (data.status === 'duplicate_warning') {
-      const dupErr: any = new Error(data.message);
-      dupErr.isDuplicateWarning = true;
-      dupErr.duplicateData = data.data;
-      throw dupErr;
-    }
-    
-    // Handle validation errors with details
-    if (data.errors && Array.isArray(data.errors)) {
-      const errorMessages = data.errors.map((err: any) => err.message || err.msg || JSON.stringify(err)).join(', ');
-      logger.warn('Order validation failed');
-      throw new Error(`Validation failed: ${errorMessages}`);
-    }
-    
-    throw new Error(data.message || 'Failed to create order');
+    const data = await parseApiResponse(response);
+    return extractOrderOrThrow(data, 'Failed to create order', 'Order validation failed');
   } catch (error: any) {
     logger.error('Error creating order');
     throw error;
@@ -482,27 +493,11 @@ export const createGuestOrder = async (orderData: CreateGuestOrderData): Promise
     });
 
     const data = await parseApiResponse(response);
-
-    if (data.status === 'success' && data.data?.order) {
-      return data.data.order;
-    }
-
-    // Handle duplicate order confirmation warning
-    if (data.status === 'duplicate_warning') {
-      const dupErr: any = new Error(data.message);
-      dupErr.isDuplicateWarning = true;
-      dupErr.duplicateData = data.data;
-      throw dupErr;
-    }
-
-    // Handle validation errors with details
-    if (data.errors && Array.isArray(data.errors)) {
-      const errorMessages = data.errors.map((err: any) => err.message || err.msg || JSON.stringify(err)).join(', ');
-      logger.warn('Guest order validation failed');
-      throw new Error(`Validation failed: ${errorMessages}`);
-    }
-
-    throw new Error(data.message || 'Failed to place guest order');
+    return extractOrderOrThrow(
+      data,
+      'Failed to place guest order',
+      'Guest order validation failed'
+    );
   } catch (error: any) {
     logger.error('Error creating guest order', error);
     throw error;
@@ -581,51 +576,35 @@ export const getMyOrders = async (params?: {
  * Get single order by ID
  */
 export const getOrderById = async (orderId: string): Promise<Order> => {
-  try {
-    const customerToken = getAccessToken('customer');
-    
-    const response = await apiRequest(`/orders/${orderId}`, {
-      method: 'GET',
-      headers: {
-        ...(customerToken && { 'Authorization': `Bearer ${customerToken}` })
-      }
-    });
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.order) {
-      return data.data.order;
-    }
-    
-    throw new Error('Order not found');
-  } catch (error) {
-    throw error;
+  const response = await apiRequest(`/orders/${orderId}`, {
+    method: 'GET',
+    headers: customerAuthHeaders(),
+  });
+  const data = await parseApiResponse(response);
+
+  if (response.ok && data.status === 'success' && data.data?.order) {
+    return data.data.order;
   }
+
+  throw new Error(data?.message || 'Order not found');
 };
 
 /**
  * Cancel an order
  */
 export const cancelOrder = async (orderId: string): Promise<Order> => {
-  try {
-    const customerToken = getAccessToken('customer');
-    
-    const response = await apiRequest(`/orders/${orderId}/cancel`, {
-      method: 'PATCH',
-      headers: {
-        ...(customerToken && { 'Authorization': `Bearer ${customerToken}` })
-      }
-    });
-    
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.order) {
-      return data.data.order;
-    }
-    
-    throw new Error('Failed to cancel order');
-  } catch (error) {
-    throw error;
+  const response = await apiRequest(`/orders/${orderId}/cancel`, {
+    method: 'PATCH',
+    headers: customerAuthHeaders(),
+  });
+
+  const data = await parseApiResponse(response);
+
+  if (response.ok && data.status === 'success' && data.data?.order) {
+    return data.data.order;
   }
+
+  throw new Error(data?.message || 'Failed to cancel order');
 };
 
 /**
@@ -639,23 +618,19 @@ export const cancelOrder = async (orderId: string): Promise<Order> => {
  */
 export const getMyAddresses = async (): Promise<Address[]> => {
   try {
-    const token = getAccessToken('customer');
-    
     const response = await apiRequest('/addresses', {
       method: 'GET',
-      headers: {
-        ...(token && { 'Authorization': `Bearer ${token}` })
-      }
+      headers: customerAuthHeaders(),
     });
     const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.addresses) {
+
+    if (response.ok && data.status === 'success' && data.data?.addresses) {
       return data.data.addresses;
     }
-    
+
     return [];
   } catch (error) {
-    return [];
+    logger.warn('Failed to fetch customer addresses', { error });
     return [];
   }
 };
@@ -664,73 +639,52 @@ export const getMyAddresses = async (): Promise<Address[]> => {
  * Create a new address
  */
 export const createAddress = async (address: Omit<Address, '_id'>): Promise<Address> => {
-  try {
-    const customerToken = getAccessToken('customer');
-    
-    const response = await apiRequest('/addresses', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(customerToken && { 'Authorization': `Bearer ${customerToken}` })
-      },
-      body: JSON.stringify(address),
-    });
-    
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.address) {
-      return data.data.address;
-    }
-    
-    throw new Error('Failed to create address');
-  } catch (error) {
-    throw error;
+  const response = await apiRequest('/addresses', {
+    method: 'POST',
+    headers: customerAuthHeaders(true),
+    body: JSON.stringify(address),
+  });
+
+  const data = await parseApiResponse(response);
+
+  if (response.ok && data.status === 'success' && data.data?.address) {
+    return data.data.address;
   }
+
+  throw new Error(data?.message || 'Failed to create address');
 };
 
 /**
  * Update an address
  */
 export const updateAddress = async (addressId: string, address: Partial<Address>): Promise<Address> => {
-  try {
-    const customerToken = getAccessToken('customer');
-    
-    const response = await apiRequest(`/addresses/${addressId}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(customerToken && { 'Authorization': `Bearer ${customerToken}` })
-      },
-      body: JSON.stringify(address),
-    });
-    
-    const data = await parseApiResponse(response);
-    
-    if (data.status === 'success' && data.data?.address) {
-      return data.data.address;
-    }
-    
-    throw new Error('Failed to update address');
-  } catch (error) {
-    throw error;
+  const response = await apiRequest(`/addresses/${addressId}`, {
+    method: 'PATCH',
+    headers: customerAuthHeaders(true),
+    body: JSON.stringify(address),
+  });
+
+  const data = await parseApiResponse(response);
+
+  if (response.ok && data.status === 'success' && data.data?.address) {
+    return data.data.address;
   }
+
+  throw new Error(data?.message || 'Failed to update address');
 };
 
 /**
  * Delete an address
  */
 export const deleteAddress = async (addressId: string): Promise<void> => {
-  try {
-    const customerToken = getAccessToken('customer');
-    
-    await apiRequest(`/addresses/${addressId}`, {
-      method: 'DELETE',
-      headers: {
-        ...(customerToken && { 'Authorization': `Bearer ${customerToken}` })
-      }
-    });
-  } catch (error) {
-    throw error;
+  const response = await apiRequest(`/addresses/${addressId}`, {
+    method: 'DELETE',
+    headers: customerAuthHeaders(),
+  });
+
+  if (!response.ok) {
+    const data = await parseApiResponse(response);
+    throw new Error(data?.message || 'Failed to delete address');
   }
 };
 
@@ -743,9 +697,10 @@ export default {
   getPopularItems,
   getMenuItemsByCategory,
   searchMenu,
-  
+
   // Orders
   createOrder,
+  createGuestOrder,
   getMyOrders,
   getOrderById,
   cancelOrder,
