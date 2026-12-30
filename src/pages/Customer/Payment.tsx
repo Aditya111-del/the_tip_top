@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { CartItem } from './ItemDetails';
 import { createOrder, getMyAddresses, Address, CreateOrderData } from '../../services/customer-web.service';
 import { createAddress, AddressData } from '../../services/customer-operations.service';
@@ -21,6 +22,7 @@ const SERVICE_AREAS = [
 
 export default function Payment() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { customer, isLoading } = useCustomerAuth();
   const { shopStatus } = useShopStatus();
   const isShopOpen = shopStatus?.isOpen ?? true;
@@ -153,7 +155,8 @@ export default function Payment() {
       const order = await createOrder(orderData);
       localStorage.removeItem('cart');
       window.dispatchEvent(new Event('cartUpdated'));
-      
+      await queryClient.invalidateQueries({ queryKey: ['customer', 'orders'] });
+
       navigate('/customer/orders', { replace: true });
     } catch (error: any) {
       logger.error('Error creating order', { error });

@@ -234,6 +234,7 @@ export const useMyOrdersQuery = (filters: any = {}) => {
     queryFn: () => getMyOrders(filters),
     enabled: authReady && !!customer,
     staleTime: 30_000,
+    refetchOnMount: 'always',
   });
 };
 

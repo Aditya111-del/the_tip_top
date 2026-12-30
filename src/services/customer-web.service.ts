@@ -569,8 +569,8 @@ export const getMyOrders = async (params?: {
         pagination: data.pagination
       };
     }
-    
-    return { orders: [] };
+
+    throw new Error(data?.message || 'Failed to load orders');
   } catch (error) {
     logger.error('Error fetching orders', { error });
     throw error;

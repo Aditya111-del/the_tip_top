@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import {
   createOrder,
@@ -44,6 +45,25 @@ const SERVICE_AREAS = [
   { id: 'riya_girls_hostel', name: 'Riya Girls Hostel' },
 ];
 
+const formatCustomerName = (name: unknown): string => {
+  if (!name) return '';
+  if (typeof name === 'string') return name;
+  if (typeof name === 'object') {
+    const { first, last } = name as { first?: string; last?: string };
+    return [first, last].filter(Boolean).join(' ').trim();
+  }
+  return '';
+};
+
+const formatCustomerEmail = (email: unknown): string | undefined => {
+  if (!email) return undefined;
+  if (typeof email === 'string') return email || undefined;
+  if (typeof email === 'object') {
+    return (email as { address?: string }).address || undefined;
+  }
+  return undefined;
+};
+
 export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
   isOpen,
   onClose,
@@ -52,6 +72,7 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
   onOrderPlaced,
 }) => {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { customer, isAuthenticated, refreshProfile } = useCustomerAuth();
   const activeCart = cart || cartItems || [];
 
@@ -90,14 +111,15 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
           if (addrs && addrs.length > 0) {
             setAddresses(addrs);
             const defaultAddr = addrs.find((a) => a.isDefault) || addrs[0];
-            setSelectedAddressId(defaultAddr._id);
+            setSelectedAddressId(defaultAddr._id || '');
             setIsAddingNewAddress(false);
           } else {
             setIsAddingNewAddress(true);
           }
 
-          if (customer?.name) {
-            setCustomerName(customer.name);
+          const resolvedName = formatCustomerName(customer?.name);
+          if (resolvedName) {
+            setCustomerName(resolvedName);
           }
 
           // Auto-fill contact phone from customer profile if available
@@ -115,8 +137,9 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
                   userPhone = fetchedPhone;
                 }
               }
-              if (meData?.data?.user?.name && !customerName) {
-                setCustomerName(meData.data.user.name);
+              const meName = formatCustomerName(meData?.data?.user?.name);
+              if (meName && !resolvedName) {
+                setCustomerName(meName);
               }
             } catch (e) {
               // ignore network err
@@ -144,7 +167,7 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
     setError(null);
     setDuplicateWarning(null);
 
-    const trimmedName = (customerName || customer?.name || '').trim();
+    const trimmedName = (customerName || formatCustomerName(customer?.name)).trim();
     if (!isAuthenticated && !trimmedName) {
       setError('Please provide your name so we know who to deliver to.');
       return;
@@ -190,7 +213,7 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
           customer: {
             name: trimmedName,
             phone: cleanContact,
-            email: customer?.email || undefined,
+            email: formatCustomerEmail(customer?.email),
           },
           items: activeCart.map((i) => ({
             menuItem: i.menuItemId,
@@ -234,6 +257,7 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
       window.dispatchEvent(new Event('cartUpdated'));
 
       if (isAuthenticated) {
+        queryClient.invalidateQueries({ queryKey: ['customer', 'orders'] });
         const currentPhone =
           typeof customer?.phone === 'string' ? customer.phone : customer?.phone?.number;
         if (!currentPhone || currentPhone.startsWith('deleted_')) {
@@ -415,8 +439,8 @@ export const QuickCheckoutModal: React.FC<QuickCheckoutModalProps> = ({
                   <input
                     type="radio"
                     name="selectedAddress"
-                    checked={selectedAddressId === addr._id}
-                    onChange={() => setSelectedAddressId(addr._id)}
+                    checked={selectedAddressId === (addr._id || '')}
+                    onChange={() => setSelectedAddressId(addr._id || '')}
                     className="mt-1 accent-black"
                   />
                   <div className="text-xs">

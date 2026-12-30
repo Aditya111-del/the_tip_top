@@ -7,19 +7,25 @@ import { Link } from 'react-router-dom';
 import { formatOrderNumberForDisplay } from '../../utils/orderNumber';
 
 const getStatusBadge = (status: string) => {
-  switch (status.toUpperCase()) {
+  switch ((status || '').toUpperCase()) {
     case 'PENDING':
       return { bg: 'bg-amber-100 text-amber-800 border-amber-200', text: 'Order Placed' };
     case 'ACCEPTED':
+    case 'PREPARING':
       return { bg: 'bg-blue-100 text-blue-800 border-blue-200', text: 'Preparing Meal' };
     case 'READY':
+    case 'READY_FOR_PICKUP':
       return { bg: 'bg-purple-100 text-purple-800 border-purple-200', text: 'Ready for Pickup' };
+    case 'ASSIGNED':
+    case 'OUT_FOR_DELIVERY':
+      return { bg: 'bg-indigo-100 text-indigo-800 border-indigo-200', text: 'Out for Delivery' };
     case 'DELIVERED':
+    case 'COMPLETED':
       return { bg: 'bg-emerald-100 text-emerald-800 border-emerald-200', text: 'Delivered' };
     case 'CANCELLED':
       return { bg: 'bg-rose-100 text-rose-800 border-rose-200', text: 'Cancelled' };
     default:
-      return { bg: 'bg-neutral-100 text-neutral-800 border-neutral-200', text: status };
+      return { bg: 'bg-neutral-100 text-neutral-800 border-neutral-200', text: status || 'Pending' };
   }
 };
 
@@ -84,11 +90,12 @@ export default function CustomerOrders() {
       >
         {(data) => {
           const orders = data.orders || [];
-          const filtered = orders.filter((o: any) =>
-            activeTab === 'current'
-              ? !['DELIVERED', 'CANCELLED'].includes(o.status.toUpperCase())
-              : ['DELIVERED', 'CANCELLED'].includes(o.status.toUpperCase())
-          );
+          const filtered = orders.filter((o: any) => {
+            const st = (o.status || 'PENDING').toUpperCase();
+            return activeTab === 'current'
+              ? !['DELIVERED', 'COMPLETED', 'CANCELLED'].includes(st)
+              : ['DELIVERED', 'COMPLETED', 'CANCELLED'].includes(st);
+          });
 
           if (filtered.length === 0) {
             return (
