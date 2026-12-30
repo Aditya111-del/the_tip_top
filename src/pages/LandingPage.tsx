@@ -8,6 +8,7 @@ import StandardHeader from "../components/common/StandardHeader";
 import VariantSelectionModal from "../components/customer/VariantSelectionModal";
 import WhatsAppButton from "../components/customer/WhatsAppButton";
 import ChristmasHeroDecor from "../components/customer/ChristmasHeroDecor";
+import NewYearCountdownBanner from "../components/customer/NewYearCountdownBanner";
 import CustomerFooter from "../components/common/CustomerFooter";
 import { handleProductImageError } from "../utils/imageFallback";
 
@@ -257,6 +258,7 @@ export default function LandingPage() {
           2. HERO SECTION (Festive Winter Ambiance + Auto-Rotating Slides)
       ========================================================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E8] to-[#F3E9DB] border-b border-[#E7DDD0]/75">
+        <NewYearCountdownBanner />
         {/* Subtle Festive Ambient Glows (Cranberry, Pine & Warm Gold) */}
         <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#D8271E]/[0.06] blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-emerald-700/[0.05] blur-3xl" />
