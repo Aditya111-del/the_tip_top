@@ -170,3 +170,4 @@ export const NewYearCountdownBanner: React.FC = () => {
 };
 
 export default NewYearCountdownBanner;
+
